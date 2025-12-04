@@ -1,0 +1,24 @@
+.login-card {
+  width: 400px;
+  margin: 70px auto;
+  padding: 20px;
+}
+
+.full-width {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.btns {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.alert-msg {
+  display: block;
+  color: #f44336;
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: 500;
+}

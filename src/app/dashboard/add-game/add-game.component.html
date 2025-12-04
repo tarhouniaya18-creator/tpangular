@@ -1,0 +1,73 @@
+<mat-card class="add-game-card">
+  <mat-card-title>ADD GAME</mat-card-title>
+  <mat-card-content>
+    <form #gameForm="ngForm" (ngSubmit)="OnSubmit(gameForm.value)">
+      
+      <div class="two-form-group">
+        <mat-form-field appearance="fill">
+          <mat-label>Name*</mat-label>
+          <input matInput placeholder="Name" name="name" [(ngModel)]="gameForm.value.name" #name="ngModel"
+            [class.is-invalid]="name.touched && !testname(name.value)">
+          <mat-error *ngIf="name.touched && !testname(name.value)">
+            Please write a valid name
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Description*</mat-label>
+          <textarea matInput placeholder="Game's description" name="description" [(ngModel)]="gameForm.value.description"
+            #description="ngModel" rows="5" [class.is-invalid]="description.touched && !testname(description.value)"></textarea>
+          <mat-error *ngIf="description.touched && !testname(description.value)">
+            Please write a valid description
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="four-form-group">
+        <mat-form-field appearance="fill">
+          <mat-label>Price*</mat-label>
+          <input matInput type="text" placeholder="Game's price en $" name="price" [(ngModel)]="gameForm.value.price"
+            #price="ngModel" [class.is-invalid]="price.touched && !testprice(price.value)">
+          <mat-error *ngIf="price.touched && !testprice(price.value)">Write a valid price</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Type*</mat-label>
+          <input matInput placeholder="Game's type" name="type" [(ngModel)]="gameForm.value.type" #type="ngModel"
+            [class.is-invalid]="type.touched && !testn(type.value)">
+          <mat-error *ngIf="type.touched && !testn(type.value)">Write a valid type</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Key*</mat-label>
+          <input matInput placeholder="xxxx-xxxx-xxxx-xxxx" name="key" [(ngModel)]="gameForm.value.key" #key="ngModel"
+            [class.is-invalid]="key.touched && !testkey(key.value)">
+          <mat-error *ngIf="key.touched && !testkey(key.value)">Write a valid key</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Year*</mat-label>
+          <input matInput type="text" placeholder="Game's year" name="year" [(ngModel)]="gameForm.value.year"
+            #year="ngModel" [class.is-invalid]="year.touched && !testyear(year.value)">
+          <mat-error *ngIf="year.touched && !testyear(year.value)">Write a valid year</mat-error>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Image URL*</mat-label>
+        <input matInput type="text" placeholder="Game's image URL" name="image" [(ngModel)]="gameForm.value.image"
+          #image="ngModel" [class.is-invalid]="image.touched && !testImage(image.value)">
+        <mat-error *ngIf="image.touched && !testImage(image.value)">Write a valid image URL</mat-error>
+      </mat-form-field>
+
+      <div class="btns">
+        <button mat-stroked-button color="warn" type="reset">RESET</button>
+        <button mat-raised-button color="primary" type="submit"
+          [disabled]="!testImage(image.value) || !testyear(year.value) || !testkey(key.value) || !testn(type.value) || !testprice(price.value) || !testname(description.value) || !testname(name.value)">
+          ADD GAME
+        </button>
+      </div>
+
+    </form>
+  </mat-card-content>
+</mat-card>

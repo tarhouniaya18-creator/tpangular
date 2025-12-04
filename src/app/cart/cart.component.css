@@ -1,0 +1,25 @@
+.container {
+  width: 80%;
+  margin: 50px auto;
+}
+
+.games-cont {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.game-card {
+  width: 250px;
+}
+
+.empty-card {
+  max-width: 400px;
+  text-align: center;
+  margin: auto;
+}
+
+mat-card img {
+  height: 200px;
+  object-fit: cover;
+}

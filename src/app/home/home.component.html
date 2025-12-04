@@ -1,0 +1,33 @@
+<div class="container home">
+  <div class="title">
+    <h1>Suggested games</h1>
+    <mat-form-field appearance="outline" class="search-g">
+      <mat-icon>search</mat-icon>
+      <input matInput placeholder="Search" [(ngModel)]="soe" (keyup)="search()">
+    </mat-form-field>
+  </div>
+
+  <h2>All Categories</h2>
+
+  <div class="games-grid">
+    <mat-grid-list cols="4" rowHeight="1:1" gutterSize="16px">
+      <mat-grid-tile *ngFor="let game of Games; let i = index">
+        <mat-card class="game-card">
+          <a [routerLink]="['/game', game.id]">
+            <img mat-card-image [src]="game.image" alt="{{game.name}}">
+          </a>
+          <mat-card-content>
+            <h3>{{game.name}}</h3>
+            <p>{{game.year}}</p>
+            <p>{{game.price}}$</p>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-raised-button color="primary" (click)="addtocart(game.id, i)">
+              {{ cartbtn[i] }}
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </mat-grid-tile>
+    </mat-grid-list>
+  </div>
+</div>

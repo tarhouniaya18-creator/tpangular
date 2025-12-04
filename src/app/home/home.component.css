@@ -1,0 +1,119 @@
+.home {
+  margin-top: 70px;
+  padding: 0 20px;
+}
+
+.title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-g {
+  width: 250px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #e3d1d1;
+  padding: 3px 10px;
+  border-radius: 45px;
+}
+
+.search-g mat-icon {
+  color: #666;
+}
+
+.search-g input {
+  border: none;
+  outline: none;
+  width: 180px;
+  margin-left: 5px;
+  background: none;
+  height: 35px;
+}
+
+h2 {
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+/* GRID & CARD */
+mat-grid-list {
+  margin: 0 auto;
+}
+
+.game-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0px 0px 10px -2px gray;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+}
+
+mat-card-header {
+  padding-bottom: 0;
+}
+
+mat-card-title {
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+mat-card-subtitle {
+  font-size: 14px;
+  color: #777;
+}
+
+mat-card-image {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  margin-top: 10px;
+}
+
+mat-card-content p {
+  margin: 5px 0;
+  font-weight: 500;
+}
+
+mat-card-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+mat-card-actions button {
+  width: 120px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 1200px) {
+  mat-grid-list {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .title {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-g {
+    margin-top: 15px;
+    width: 100%;
+  }
+
+  .search-g input {
+    width: 100%;
+  }
+}

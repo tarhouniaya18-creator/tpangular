@@ -1,0 +1,68 @@
+h1 {
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 48px;
+    font-family: Roboto, sans-serif;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+.c {
+    margin-top: 50px;
+    padding-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.c .container {
+    width: 80%;
+    max-width: 1200px;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+p {
+    padding: 0 16px;
+    font-family: Roboto, sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 28px;
+    text-align: justify;
+}
+
+mat-card {
+    margin-bottom: 24px;
+    padding: 16px;
+}
+
+mat-card-title {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+mat-list {
+    padding: 0;
+}
+
+mat-list-item {
+    font-size: 20px;
+    line-height: 28px;
+    padding: 8px 0;
+}
+
+a {
+    text-decoration: none;
+    color: #3f51b5; /* couleur primaire Angular Material */
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #303f9f;
+}

@@ -1,0 +1,23 @@
+<div class="c container">
+  <mat-card class="admin-dashboard">
+    <mat-card-title>Admin Dashboard</mat-card-title>
+    
+    <mat-tab-group [(selectedIndex)]="r">
+      <mat-tab label="Games List">
+        <app-gameslist *ngIf="r == 0 || r == 0"></app-gameslist>
+      </mat-tab>
+      <mat-tab label="Add Game">
+        <app-add-game></app-add-game>
+      </mat-tab>
+      <mat-tab label="Users">
+        <app-users></app-users>
+      </mat-tab>
+    </mat-tab-group>
+
+    <div *ngIf="r === undefined || r === null" class="admin-alert">
+      <h1>Only for admins</h1>
+      <hr>
+      The Admin Dashboard menu provides a centralized hub for managing critical aspects of the platform effortlessly. Here, the admin has the authority to add, modify, or delete games, ensuring a dynamic and curated gaming experience for users. Additionally, user management capabilities empower the admin to modify or delete user accounts as needed. To maintain system integrity, any changes or deletions made are irreversible, prioritizing security and stability while reinforcing accountability in managing the platform's content and user base.
+    </div>
+  </mat-card>
+</div>

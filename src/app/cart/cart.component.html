@@ -1,0 +1,36 @@
+<div class="container">
+  <h1>Your cart</h1>
+
+  <div *ngIf="gamesCart.length === 0" class="empty-cart" fxLayout="column" fxLayoutAlign="center center">
+    <mat-card class="empty-card">
+      <mat-card-content>
+        <svg viewBox="656 573 264 182" version="1.1" xmlns="http://www.w3.org/2000/svg">
+          <!-- SVG content ici -->
+        </svg>
+        <h3>Your cart is empty! Try to add some games</h3>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="games-cont" *ngIf="gamesCart.length > 0">
+    <mat-card class="game-card" *ngFor="let game of gamesCart">
+      <mat-card-header>
+        <mat-card-title>{{ game.name }}</mat-card-title>
+        <mat-card-subtitle>{{ game.year }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <img mat-card-image [src]="game.image" alt="{{game.name}}">
+
+      <mat-card-content>
+        <p>Price: {{game.price}}$</p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-icon-button color="warn" (click)="delete(game.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+        <button mat-raised-button color="primary" [routerLink]="['/buyfor', game.id]">Buy</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

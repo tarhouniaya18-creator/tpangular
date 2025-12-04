@@ -1,0 +1,41 @@
+<mat-card class="login-card">
+  <mat-card-title>Login</mat-card-title>
+  <mat-card-content>
+    <form #user="ngForm" (ngSubmit)="onSubmit(user.value)">
+      
+      <!-- Message d'erreur -->
+      <mat-error *ngIf="l" class="alert-msg">Email or password incorrect</mat-error>
+
+      <!-- Email -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Your Email*</mat-label>
+        <input matInput type="email" placeholder="Email" name="email"
+               [(ngModel)]="user.value.email" #email="ngModel"
+               [class.is-invalid]="email.touched && !teste(email.value)">
+        <mat-error *ngIf="email.touched && !teste(email.value)">
+          Please write a valid email
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Your Password*</mat-label>
+        <input matInput type="password" placeholder="Password" name="password"
+               [(ngModel)]="user.value.password" #password="ngModel"
+               [class.is-invalid]="password.touched && password.value == ''">
+        <mat-error *ngIf="password.touched && password.value == ''">
+          Please write a valid password
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Bouton -->
+      <div class="btns">
+        <button mat-raised-button color="primary" type="submit"
+                [disabled]="!teste(email.value) || password.value == ''">
+          LOGIN
+        </button>
+      </div>
+
+    </form>
+  </mat-card-content>
+</mat-card>

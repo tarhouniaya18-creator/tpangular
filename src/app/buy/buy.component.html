@@ -1,0 +1,57 @@
+<form class="container" #card="ngForm" (ngSubmit)="onSubmit()">
+  <h1>BUY {{game.name}}</h1>
+
+  <mat-form-field appearance="fill" class="full-width mt-3">
+    <mat-label>Card Number*</mat-label>
+    <input matInput type="text" placeholder="0123XXXXXXXXXXXX" name="cardc"
+           [(ngModel)]="card.value.cardc" #c1="ngModel"
+           [ngClass]="{'is-invalid': c1.touched && !testCN(card.value.cardc)}">
+    <mat-error *ngIf="c1.touched && !testCN(card.value.cardc)">Card number is invalid</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width mt-3">
+    <mat-label>Name on the Card*</mat-label>
+    <input matInput type="text" placeholder="Raphael John" name="cardname"
+           [(ngModel)]="card.value.cardname" #c2="ngModel"
+           [ngClass]="{'is-invalid': c2.touched && !testCName(card.value.cardname)}">
+    <mat-error *ngIf="c2.touched && !testCName(card.value.cardname)">Name is invalid</mat-error>
+  </mat-form-field>
+
+  <div class="expd" style="display: flex; gap: 16px;">
+    <mat-form-field appearance="fill" class="flex-1">
+      <mat-label>Month*</mat-label>
+      <input matInput type="text" placeholder="08" name="month"
+             [(ngModel)]="card.value.month" #c3="ngModel"
+             [ngClass]="{'is-invalid': c3.touched && !testmonth(card.value.month)}">
+      <mat-error *ngIf="c3.touched && !testmonth(card.value.month)">Invalid month</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="flex-1">
+      <mat-label>Year*</mat-label>
+      <input matInput type="text" placeholder="2027" name="year"
+             [(ngModel)]="card.value.year" #c4="ngModel"
+             [ngClass]="{'is-invalid': c4.touched && !testyear(card.value.year)}">
+      <mat-error *ngIf="c4.touched && !testyear(card.value.year)">Invalid year</mat-error>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field appearance="fill" class="full-width mt-3">
+    <mat-label>Security Code*</mat-label>
+    <input matInput type="password" placeholder="***" name="codes"
+           [(ngModel)]="card.value.codes" #c5="ngModel"
+           [ngClass]="{'is-invalid': c5.touched && !testcode(card.value.codes)}">
+    <mat-error *ngIf="c5.touched && !testcode(card.value.codes)">Security code is invalid</mat-error>
+  </mat-form-field>
+
+  <div class="btns mt-3">
+    <button mat-raised-button color="primary" type="submit"
+            [disabled]="
+              !testCN(card.value.cardc) || 
+              !testCName(card.value.cardname) || 
+              !testmonth(card.value.month) || 
+              !testyear(card.value.year) || 
+              !testcode(card.value.codes)">
+      BUY {{game.price}} $
+    </button>
+  </div>
+</form>
